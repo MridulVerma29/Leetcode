@@ -2,15 +2,10 @@ class Solution {
 public:
     string replaceDigits(string s) {
         int n=s.size();
-        string ans="";
         for(int i=0;i<n;i++){
-            if(s[i]>='a' && s[i]<='z'){
-                ans.push_back(s[i]);
-            }
-            else{
-                ans.push_back(s[i-1]+(s[i]-'0'));
-            }
+            if(s[i]>='a' && s[i]<='z') continue;
+            else s[i]=s[i-1]+(s[i]-'0');
         }
-        return ans;
+        return s;
     }
 };
